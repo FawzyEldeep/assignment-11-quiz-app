@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Master</title>
+    <link rel="shortcut icon" href="./images/favicon (3).png" type="image/x-icon">
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= Setup Screen ================= -->
+
+    <section id="setup-screen" class="screen active">
+
+        <div class="container">
+
+            <div class="setup-card">
+
+                <div class="logo">
+                    <h1>Quiz Master</h1>
+                </div>
+
+                <div class="setup-header">
+                    <h2>Ready to Challenge Yourself?</h2>
+                    <p>Choose your arena and get ready to test your knowledge!</p>
+                </div>
+
+                <form id="quiz-form">
+
+                    <!-- Player Name -->
+                    <div class="form-group">
+                        <label for="player-name">Player Name</label>
+
+                        <input
+                            type="text"
+                            id="player-name"
+                            placeholder="Enter your name (optional)">
+                    </div>
+
+                    <!-- Select Arena -->
+                    <div class="form-group">
+                        <label for="category">Select Arena</label>
+
+                        <select id="category">
+                            <option value="" selected disabled>Select Category</option>
+
+                            <option value="any">Random Category</option>
+
+                            <option value="9">General Knowledge</option>
+                            <option value="10">Entertainment: Books</option>
+                            <option value="11">Entertainment: Film</option>
+                            <option value="12">Entertainment: Music</option>
+                            <option value="13">Entertainment: Musicals & Theatres</option>
+                            <option value="14">Entertainment: Television</option>
+                            <option value="15">Entertainment: Video Games</option>
+                            <option value="16">Entertainment: Board Games</option>
+                            <option value="17">Science & Nature</option>
+                            <option value="18">Science: Computers</option>
+                            <option value="19">Science: Mathematics</option>
+                            <option value="20">Mythology</option>
+                            <option value="21">Sports</option>
+                            <option value="22">Geography</option>
+                            <option value="23">History</option>
+                            <option value="24">Politics</option>
+                            <option value="25">Art</option>
+                            <option value="26">Celebrities</option>
+                            <option value="27">Animals</option>
+                            <option value="28">Vehicles</option>
+                            <option value="29">Entertainment: Comics</option>
+                            <option value="30">Science: Gadgets</option>
+                            <option value="31">Japanese Anime & Manga</option>
+                            <option value="32">Cartoon & Animations</option>
+                        </select>
+
+                        <small class="error-message"></small>
+                    </div>
+
+                    <!-- Difficulty Level -->
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty Level</label>
+
+                        <select id="difficulty">
+                            <option value="" selected disabled>Select Difficulty</option>
+                            <option value="any">Any Difficulty</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+
+                        <small class="error-message"></small>
+                    </div>
+
+                    <!-- Number of Rounds -->
+                    <div class="form-group">
+                        <label for="question-count">Number of Rounds</label>
+
+                        <select id="question-count">
+                            <option value="" selected disabled>Select Number of Rounds</option>
+                            <option value="5">5 Rounds</option>
+                            <option value="10">10 Rounds</option>
+                            <option value="15">15 Rounds</option>
+                            <option value="20">20 Rounds</option>
+                        </select>
+
+                        <small class="error-message"></small>
+
+                        <small class="field-hint">
+                            More rounds = More XP potential!
+                        </small>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button type="submit" id="start-btn">
+                        Start Quiz
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= Loading Screen ================= -->
+
+    <section id="loading-screen" class="screen">
+
+        <div class="loading-container">
+
+            <div class="loader"></div>
+
+            <h2>Preparing Your Quiz...</h2>
+
+            <p>Get ready to test your knowledge!</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= Quiz Screen ================= -->
+
+    <section id="quiz-screen" class="screen">
+
+        <div class="container">
+
+            <div class="quiz-card">
+
+                <!-- Quiz Header -->
+                <div class="quiz-header">
+
+                    <div class="quiz-player">
+                        <p id="player-display"></p>
+                    </div>
+
+                    <div class="quiz-info">
+
+                        <div class="quiz-progress-info">
+                            <span id="question-number">
+                                Question 1 / 5
+                            </span>
+                        </div>
+
+                        <div class="quiz-score">
+                            <span>Score:</span>
+                            <span id="score">0</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progress"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Timer -->
+                <div class="timer-container">
+
+                    <span>Time Left</span>
+
+                    <div class="timer">
+                        <span id="timer">15</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Question -->
+                <div class="question-container">
+
+                    <h2 id="question-text">
+                        Question will appear here
+                    </h2>
+
+                </div>
+
+
+                <!-- Answers -->
+                <div id="answers-container" class="answers-container">
+
+                </div>
+
+
+                <!-- Next Button -->
+                <div class="quiz-actions">
+
+                    <button id="next-btn" disabled>
+                        Next Question
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= Result Screen ================= -->
+
+    <section id="result-screen" class="screen">
+
+        <div class="container">
+
+            <div class="result-card">
+
+                <div class="result-header">
+
+                    <h1>Quiz Completed!</h1>
+
+                    <p id="result-player-name">
+                        Well done, Player!
+                    </p>
+
+                </div>
+
+
+                <!-- Final Score -->
+                <div class="final-score-container">
+
+                    <h2>Your Final Score</h2>
+
+                    <div class="final-score">
+                        <span id="final-score">0 / 5</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="result-stats">
+
+                    <div class="stat-card correct-stat">
+
+                        <span class="stat-number" id="correct-answers">
+                            0
+                        </span>
+
+                        <span class="stat-label">
+                            Correct Answers
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card wrong-stat">
+
+                        <span class="stat-number" id="wrong-answers">
+                            0
+                        </span>
+
+                        <span class="stat-label">
+                            Wrong Answers
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Restart Button -->
+                <button id="restart-btn">
+                    Play Again
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= JavaScript Files ================= -->
+
+    <script src="./js/QuizAPI.js"></script>
+    <script src="./js/Question.js"></script>
+    <script src="./js/Timer.js"></script>
+    <script src="./js/QuizApp.js"></script>
+    <script src="./js/main.js"></script>
+
+</body>
+
+</html>
